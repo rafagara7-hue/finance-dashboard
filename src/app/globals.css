@@ -1,0 +1,284 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* ===== NEXUS · Light theme ===== */
+    --background: 210 40% 99%;
+    --foreground: 222 38% 9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 38% 9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 38% 9%;
+
+    --primary: 166 74% 38%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 30% 96%;
+    --secondary-foreground: 222 30% 14%;
+
+    --muted: 210 26% 95%;
+    --muted-foreground: 215 16% 42%;
+
+    --accent: 210 30% 95%;
+    --accent-foreground: 222 30% 14%;
+
+    --destructive: 0 72% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 152 64% 36%;
+    --warning: 35 92% 46%;
+    --info: 215 84% 50%;
+
+    --border: 214 24% 90%;
+    --input: 214 24% 88%;
+    --ring: 166 74% 40%;
+
+    --brand: 162 70% 40%;
+    --brand-2: 180 68% 36%;
+
+    --chart-revenue: 215 88% 54%;
+    --chart-profit: 162 70% 42%;
+    --chart-cost: 36 92% 48%;
+    --chart-expense: 350 80% 56%;
+    --chart-cashflow: 255 78% 60%;
+
+    --glass-bg: 255 255 255;
+    --glass-opacity: 0.7;
+    --radius: 0.85rem;
+  }
+
+  .dark {
+    /* ===== NEXUS · Dark theme (default) ===== */
+    --background: 222 32% 4%;
+    --foreground: 210 24% 95%;
+
+    --card: 222 26% 7%;
+    --card-foreground: 210 24% 95%;
+
+    --popover: 222 30% 6%;
+    --popover-foreground: 210 24% 95%;
+
+    --primary: 162 77% 55%;
+    --primary-foreground: 200 45% 6%;
+
+    --secondary: 220 18% 13%;
+    --secondary-foreground: 210 20% 92%;
+
+    --muted: 220 16% 11%;
+    --muted-foreground: 217 13% 62%;
+
+    --accent: 220 18% 15%;
+    --accent-foreground: 210 20% 95%;
+
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 152 68% 50%;
+    --warning: 38 95% 60%;
+    --info: 215 90% 64%;
+
+    --border: 220 18% 15%;
+    --input: 220 18% 17%;
+    --ring: 162 77% 55%;
+
+    --brand: 162 77% 55%;
+    --brand-2: 180 76% 46%;
+
+    --chart-revenue: 215 90% 64%;
+    --chart-profit: 162 77% 55%;
+    --chart-cost: 38 95% 62%;
+    --chart-expense: 350 85% 66%;
+    --chart-cashflow: 255 85% 72%;
+
+    --glass-bg: 12 16 24;
+    --glass-opacity: 0.55;
+    --radius: 0.85rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: hsl(var(--brand) / 0.28);
+    color: hsl(var(--foreground));
+  }
+
+  /* Tabular numbers everywhere by default — data dashboards read cleaner */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.25);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.4);
+    background-clip: padding-box;
+  }
+
+  /* Smooth color theme transition */
+  .theme-transition,
+  .theme-transition * {
+    transition: background-color 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.4s ease;
+  }
+}
+
+@layer components {
+  /* Glassmorphism surface */
+  .glass {
+    background: hsl(var(--card) / 0.6);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid hsl(var(--border) / 0.7);
+  }
+
+  .glass-strong {
+    background: hsl(var(--card) / 0.82);
+    backdrop-filter: blur(28px) saturate(160%);
+    -webkit-backdrop-filter: blur(28px) saturate(160%);
+    border: 1px solid hsl(var(--border) / 0.8);
+  }
+
+  /* Hairline gradient border used on premium cards */
+  .border-gradient {
+    position: relative;
+  }
+  .border-gradient::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      hsl(var(--brand) / 0.5),
+      hsl(var(--border) / 0.1) 40%,
+      hsl(var(--brand-2) / 0.4)
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0.7;
+  }
+
+  .text-gradient {
+    background: linear-gradient(
+      120deg,
+      hsl(var(--foreground)),
+      hsl(var(--brand)) 60%,
+      hsl(var(--brand-2))
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  .text-gradient-brand {
+    background: linear-gradient(120deg, hsl(var(--brand)), hsl(var(--brand-2)));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  /* Shimmer skeleton sweep */
+  .shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+  .shimmer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      hsl(var(--foreground) / 0.06),
+      transparent
+    );
+    animation: shimmer 2.2s infinite;
+  }
+}
+
+@layer utilities {
+  .bg-grid {
+    background-image: var(--tw-bg-grid, none);
+  }
+
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent);
+    mask-image: linear-gradient(to bottom, #000 60%, transparent);
+  }
+
+  .mask-fade-edges {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 8%,
+      #000 92%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 8%,
+      #000 92%,
+      transparent
+    );
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
