@@ -6,7 +6,7 @@
 
 Tema dark imersivo + light · glassmorphism · 3D sutil · gráficos animados · 100% responsivo.
 
-<!-- LIVE_DEMO -->
+### 🔗 [Ver a dashboard ao vivo →](https://rafagara7-hue.github.io/finance-dashboard/)
 
 </div>
 
